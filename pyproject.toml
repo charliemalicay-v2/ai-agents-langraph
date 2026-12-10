@@ -1,0 +1,30 @@
+[project]
+name = "writer"
+version = "0.1.0"
+description = "Plan, research, draft and critique writer (blog post form, local Ollama model, agentic DuckDuckGo research with query approval)"
+requires-python = ">=3.11"
+dependencies = [
+    "langgraph",
+    "langchain-core",
+    "langchain",
+    "langchain-ollama",
+    "ddgs",
+    "requests",
+    "beautifulsoup4",
+    "gradio",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.pytest.ini_options]
+markers = [
+    "live: needs a real Ollama server with llama3.1:8b pulled, and network access",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["writer*"]
